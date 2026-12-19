@@ -1,18 +1,17 @@
 ---
-interface Props {
-	socialName: string;
-	socialUrl: string;
-	socialIcon: string;
-}
-const { socialUrl, socialIcon, socialName } = Astro.props;
+import * as brands from '@fortawesome/free-brands-svg-icons';
+import type { Social as Props } from '../config';
+
+const { url, icon, name } = Astro.props;
+const [width, height, , , path] = brands[icon].icon;
 ---
 
-<a href={socialUrl}>
-	<svg aria-hidden="true" fill="currentColor" width="22" height="22" viewBox="0 0 24 24">
-		<path d={socialIcon} />
+<a href={url}>
+	<svg aria-hidden="true" fill="currentColor" class="brand" viewBox={`0 0 ${width} ${height}`}>
+		{Array.isArray(path) ? path.map((d) => <path d={d} />) : <path d={path} />}
 	</svg>
-	{socialName}
-	<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+	{name}
+	<svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 		<path d="M5 19 19 5M6 5h13v13" />
 	</svg>
 </a>
@@ -22,16 +21,23 @@ const { socialUrl, socialIcon, socialName } = Astro.props;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		background: #fffdf8;
-		border: 1.5px solid;
-		border-radius: 15px;
-		box-shadow: 0 3px #302921;
-		min-height: 56px;
-		margin-top: 13px;
-		padding: 0 20px;
-		font-size: 17px;
-		font-weight: 600;
+		background: var(--colors-social);
+		border: var(--borderWidths-social) solid;
+		border-radius: var(--borderRadius-social);
+		box-shadow: var(--shadows-social);
+		min-height: var(--sizes-socialMinHeight);
+		margin-top: var(--spacing-socialGap);
+		padding: var(--spacing-socialPadding);
+		font-size: var(--fontSizes-social);
+		font-weight: var(--fontWeights-social);
 	}
-	a:hover, a:focus-visible { background: #ffe3c7; }
-	a:active { transform: translateY(2px); box-shadow: 0 1px; }
+	.brand { width: var(--iconSizes-social); height: var(--iconSizes-social); }
+	.arrow { width: var(--iconSizes-socialArrow); height: var(--iconSizes-socialArrow); }
+	a:hover, a:focus-visible { background: var(--colors-socialHover); }
+	a:active { box-shadow: var(--shadows-socialActive); }
+	@media (prefers-reduced-motion: no-preference) {
+		a { transition: var(--transitions-social); }
+		a:hover, a:focus-visible { transform: var(--hover-social); }
+		a:active { transform: var(--pressed-social); }
+	}
 </style>

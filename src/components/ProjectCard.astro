@@ -1,0 +1,12 @@
+---
+import type { Project as Props } from '../config';
+
+const { name, description, url, buttonText } = Astro.props;
+---
+
+<a class="project" href={url}>
+	<svg class="landscape" aria-hidden="true"><use href="#ridge" width="100%" height="100%" /></svg>
+	<strong>{name}</strong>
+	<span>{description}</span>
+	<span class="source">{buttonText} <span aria-hidden="true">↗</span></span>
+</a>

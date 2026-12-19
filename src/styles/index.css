@@ -1,0 +1,138 @@
+html {
+	background-color: var(--colors-background);
+	background-image: var(--background-pattern);
+	background-position: center;
+	background-size: var(--background-spacing) var(--background-spacing);
+	color: var(--colors-text);
+}
+.home {
+	width: min(100% - 2 * var(--spacing-pageSides), var(--sizes-pageMaxWidth));
+	margin: auto;
+	padding: var(--spacing-pageTop) 0 var(--spacing-pageBottom);
+	font-family: var(--fonts-body);
+	letter-spacing: var(--letterSpacing-body);
+
+	header, footer { text-align: center; }
+	.portrait {
+		position: relative;
+		width: var(--sizes-portrait);
+		max-width: 100%;
+		margin: auto;
+	}
+	.portrait img {
+		width: 100%;
+		border-radius: var(--borderRadius-portrait);
+		border: var(--borderWidths-portrait) solid;
+		box-shadow: var(--shadows-portrait);
+	}
+	.portrait svg {
+		position: absolute;
+		top: -9px;
+		left: calc(100% - 4px);
+		width: var(--iconSizes-portraitAccent);
+	}
+	h1, strong { font-family: var(--fonts-titles); letter-spacing: var(--letterSpacing-titles); }
+	h1 {
+		font-size: var(--fontSizes-name);
+		font-weight: var(--fontWeights-name);
+		line-height: var(--lineHeights-name);
+		margin: var(--spacing-nameTop) 0 var(--spacing-nameBottom);
+	}
+	p { color: var(--colors-bio); font-size: var(--fontSizes-bio); font-weight: var(--fontWeights-bio); }
+	h2 {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-dividerGap);
+		font-family: var(--fonts-headings);
+		font-size: var(--fontSizes-heading);
+		font-weight: var(--fontWeights-heading);
+		line-height: var(--lineHeights-heading);
+		letter-spacing: var(--letterSpacing-heading);
+		text-transform: uppercase;
+		margin: var(--spacing-sectionTop) 0 var(--spacing-sectionBottom);
+	}
+	h2::after { content: ''; flex: 1; height: 1px; background: var(--colors-divider); }
+	.project {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		justify-content: center;
+		position: relative;
+		isolation: isolate;
+		background: var(--colors-project);
+		border: var(--borderWidths-project) solid var(--colors-outline);
+		box-shadow: var(--shadows-project);
+		border-radius: var(--borderRadius-project);
+		overflow: hidden;
+		padding: var(--spacing-projectPadding);
+		min-height: var(--sizes-projectMinHeight);
+		overflow-wrap: anywhere;
+		font-size: var(--fontSizes-description);
+		font-weight: var(--fontWeights-description);
+	}
+	.landscape {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		z-index: -1;
+	}
+	.project + .project { margin-top: var(--spacing-projectGap); }
+	strong {
+		font-size: var(--fontSizes-projectTitle);
+		font-weight: var(--fontWeights-projectTitle);
+		line-height: var(--lineHeights-projectTitle);
+	}
+	.source {
+		min-height: var(--sizes-buttonMinHeight);
+		align-content: center;
+		background: var(--colors-button);
+		color: var(--colors-buttonText);
+		font-weight: var(--fontWeights-button);
+		font-size: var(--fontSizes-button);
+		border: var(--borderWidths-button) solid;
+		border-radius: var(--borderRadius-button);
+		box-shadow: var(--shadows-button);
+		margin-top: var(--spacing-buttonTop);
+		padding: var(--spacing-buttonPadding);
+	}
+	.source span { margin-left: var(--spacing-arrowGap); font-size: var(--iconSizes-projectArrow); }
+	footer svg { width: var(--iconSizes-email); height: var(--iconSizes-email); }
+	footer a {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-emailGap);
+		margin-top: var(--spacing-footerTop);
+		font-size: var(--fontSizes-email);
+		font-weight: var(--fontWeights-email);
+	}
+	footer a:hover, footer a:focus-visible { text-decoration: var(--hover-emailDecoration); }
+	@media (max-width: 455px) {
+		.project { font-size: var(--fontSizes-mobileDescription); }
+		strong { font-size: var(--fontSizes-mobileProjectTitle); }
+		.source {
+			padding: var(--spacing-mobileButtonPadding);
+			font-size: var(--fontSizes-mobileButton);
+			margin-top: var(--spacing-mobileButtonTop);
+		}
+		.project > span:first-of-type { max-width: 115px; }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		header { animation: var(--animations-profile); }
+		section { animation: var(--animations-projects); }
+		nav { animation: var(--animations-socials); }
+		footer { animation: var(--animations-footer); }
+		.project { transition: var(--transitions-project); }
+		.project:hover, .project:focus-visible { transform: var(--hover-project); }
+	}
+}
+
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes riseIn {
+	from { opacity: 0; transform: translateY(12px); }
+	to { opacity: 1; transform: translateY(0); }
+}
