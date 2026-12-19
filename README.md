@@ -1,4 +1,12 @@
-# Astro Starter Kit: Basics
+# Lonus
+
+## Local builds
+
+Use Node.js 24.24.0 (pinned in `.node-version`) and npm. Run `npm ci`, then `npm run dev` to preview the portfolio. Run `npm run build` and `npm run typecheck` before deploying.
+
+The `svgo@4` and `css-select@6` overrides pin `css-what` to 8.1.0 because SVGO and its selector engine currently request the affected 7.x release. Remove the overrides once the upstream packages accept a patched version, then run `npm audit` and verify SVG optimization.
+
+## Astro Starter Kit: Basics
 
 ```sh
 npm create astro@latest -- --template basics
