@@ -1,28 +1,37 @@
 ---
-import "../styles/utils.css";
 interface Props {
 	socialName: string;
-	socialURL: string;
+	socialUrl: string;
 	socialIcon: string;
-	socialColor: string;
 }
-const { socialURL, socialIcon, socialColor } = Astro.props;
+const { socialUrl, socialIcon, socialName } = Astro.props;
 ---
 
-<a
-	class="rounded-md justify-center items-center gap-[8px] inline-flex transition ease-in-out hover:-translate-y-1 hover:scale-110 duration-50"
-	href={socialURL}
->
-	<div class="group">
-		<svg
-			class={`fill-current ${socialColor} transition-all duration-50 ease-in-out`}
-			width="22"
-			height="22"
-			viewBox="0 0 22 22"
-			xmlns="http://www.w3.org/2000/svg"
-		>   <title>Social</title>
-			<path d={socialIcon}></path>
-		</svg>
-		<!-- <img class="w-[23px] h-[23px]" src={socialIcon} alt="" /> -->
-	</div>
+<a href={socialUrl}>
+	<svg aria-hidden="true" fill="currentColor" width="22" height="22" viewBox="0 0 24 24">
+		<path d={socialIcon} />
+	</svg>
+	{socialName}
+	<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M5 19 19 5M6 5h13v13" />
+	</svg>
 </a>
+
+<style>
+	a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		background: #fffdf8;
+		border: 1.5px solid;
+		border-radius: 15px;
+		box-shadow: 0 3px #302921;
+		min-height: 56px;
+		margin-top: 13px;
+		padding: 0 20px;
+		font-size: 17px;
+		font-weight: 600;
+	}
+	a:hover, a:focus-visible { background: #ffe3c7; }
+	a:active { transform: translateY(2px); box-shadow: 0 1px; }
+</style>
